@@ -1,12 +1,13 @@
 {
   "ads": {
-    "rewardedDailyCap": 30,
+    "rewardedDailyCap": 0,
     "interstitial": {
-      "enabled": true,
+      "enabled": false,
       "minLevel": 5,
       "everyNWins": 1,
       "minGapSec": 60,
       "skipAfterRewardedSec": 90
-    }
+    },
+    "paused": true
   }
 }
