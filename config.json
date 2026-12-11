@@ -4,8 +4,8 @@
     "interstitial": {
       "enabled": false,
       "minLevel": 5,
-      "everyNWins": 1,
-      "minGapSec": 60,
+      "everyNWins": 2,
+      "minGapSec": 90,
       "skipAfterRewardedSec": 90
     },
     "paused": true,
