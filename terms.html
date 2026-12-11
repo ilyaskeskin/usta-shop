@@ -5,44 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Usta Shop Kullanım Şartları</title>
 <meta name="description" content="Usta Shop: Garage Sort (Usta'nın Dükkanı) terms of service / kullanım şartları">
+<link rel="icon" href="https://ilyaskeskin.github.io/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: one readable column, a garage hazard stripe under the header, TR and EN as two sections */
-:root {
-  --bg: #F6F5FB; --fg: #24213F; --muted: #5D5A7E; --line: #DCD9EC;
-  --accent: #6A3CD6; --stripe-a: #FFC93C; --stripe-b: #24213F; --panel: #FFFFFF;
-  --display: "Rubik", system-ui, sans-serif;
-  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #1B1F3B; --fg: #EEF0FF; --muted: #AEB3DD; --line: #2F3566; --accent: #B79BFF; --stripe-b: #12152B; --panel: #232849; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #1B1F3B; --fg: #EEF0FF; --muted: #AEB3DD; --line: #2F3566; --accent: #B79BFF; --stripe-b: #12152B; --panel: #232849; color-scheme: dark }
-body { background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 56px; }
-main { max-width: 680px; margin: 0 auto; }
-header h1 { font: 900 clamp(28px, 6vw, 40px)/1.1 var(--display); margin: 0; text-wrap: balance; }
-header p { margin: 6px 0 0; color: var(--muted); }
-.stripe { height: 10px; margin: 20px 0 28px; border-radius: 3px;
-  background: repeating-linear-gradient(-45deg, var(--stripe-a) 0 14px, var(--stripe-b) 14px 28px); }
-nav { display: flex; gap: 10px; margin-bottom: 24px; }
-nav a { font: 700 14px var(--display); color: var(--accent); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 14px; }
-nav a:focus-visible, nav a:hover { border-color: var(--accent); }
-section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 22px 18px; margin-bottom: 22px; }
-h2 { font: 700 22px/1.25 var(--display); margin: 18px 0 4px; }
-h3 { font: 700 16px/1.3 var(--display); margin: 20px 0 2px; color: var(--accent); }
-p, li { margin: 6px 0; } ul { padding-left: 20px; margin: 6px 0; }
-.date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Mist & Pine stüdyo teması (ilyaskeskin.github.io ile aynı): sis zemin, çam yeşili, amber vurgu */
+:root{--pine:#0B291B;--teal:#22554E;--sage:#7D9D8E;--amber:#E8A838;--ink:#14211B;--muted:#55665D;--card:#FFFFFF;--line:#D5DED8}
+*{box-sizing:border-box}
+html{background:#E6ECE8 radial-gradient(120% 70% at 50% 0%,#F4F7F5 0%,#E6ECE8 70%) no-repeat;scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pine);font:800 15px Montserrat;letter-spacing:.02em}
+.brand img{width:36px;height:auto}
+.pills{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.pills a{font:600 13px Inter;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.pills a:hover{background:var(--pine);color:#fff}
+.hero{text-align:center;padding:28px 0 36px}
+.hero .icon{width:104px;height:104px;border-radius:24px;box-shadow:0 18px 40px -22px rgba(11,41,27,.6)}
+.eyebrow{font:600 13px Montserrat;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-top:18px}
+.hero h1{font:800 clamp(30px,6vw,46px)/1.1 Montserrat;color:var(--pine);margin:8px 0 0;text-wrap:balance}
+.hero h1::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--amber);margin:20px auto 0}
+.hero p{color:var(--muted);margin:16px auto 0;max-width:560px}
+section{background:var(--card);border-radius:24px;padding:12px 28px 26px;margin-bottom:24px;box-shadow:0 1px 0 rgba(11,41,27,.06),0 18px 40px -28px rgba(11,41,27,.4)}
+h2{font:800 13px Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin:22px 0 6px}
+h3{font:800 18px/1.3 Montserrat;color:var(--pine);margin:26px 0 4px}
+p,li{margin:8px 0;color:#2C3A33}ul{padding-left:22px;margin:8px 0}
+a{color:var(--teal)}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.date{font-size:14px;color:var(--sage);font-weight:600;font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;font:600 15px Inter;text-decoration:none}
+.btn.primary{background:var(--pine);color:#fff}.btn.primary:hover{background:var(--teal)}
+.btn.ghost{color:var(--teal);border:1px solid #CBD7D0;background:#fff}
+footer{border-top:1px solid #D3DDD7;margin-top:16px;padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){section{padding:8px 20px 22px}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="https://ilyaskeskin.github.io/"><img src="https://ilyaskeskin.github.io/img/mark-96.png" alt=""><span>MIST &amp; PINE</span></a>
+ <nav class="pills" aria-label="Dil / Language"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+</header>
 <main>
-  <header>
-    <h1>Usta Shop · Kullanım Şartları</h1>
+  <div class="hero">
+    <a href="./"><img class="icon" src="icon.png" alt="Usta Shop: Garage Sort" width="104" height="104"></a>
+    <div class="eyebrow">Usta Shop: Garage Sort</div>
+    <h1>Kullanım Şartları</h1>
     <p>Terms of Service · Usta Shop: Garage Sort (Türkçe adı: Usta'nın Dükkanı)</p>
-  </header>
-  <div class="stripe" aria-hidden="true"></div>
-  <nav><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+  </div>
 
   <section id="tr" lang="tr">
     <h2>Türkçe</h2>
@@ -120,5 +134,10 @@ p, li { margin: 6px 0; } ul { padding-left: 20px; margin: 6px 0; }
     <p>Questions, complaints and refund requests: <a href="mailto:ilyasxkeskin@gmail.com">ilyasxkeskin@gmail.com</a></p>
   </section>
 </main>
+<footer>
+ <span>© 2026 Mist &amp; Pine Game Studio</span>
+ <span><a href="./">Usta Shop</a> · <a href="gizlilik.html#tr">Gizlilik</a> · <a href="privacy.html#en">Privacy</a> · <a href="terms.html">Kullanım Şartları / Terms</a> · <a href="https://play.google.com/store/apps/details?id=com.ustadukkani.sort" rel="noopener">Google Play</a></span>
+</footer>
+</div>
 </body>
 </html>
