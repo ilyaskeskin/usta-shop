@@ -8,7 +8,7 @@
       "minGapSec": 90,
       "skipAfterRewardedSec": 90
     },
-    "paused": true,
+    "paused": false,
     "unity": {
       "rewardedDailyCap": 30,
       "interstitial": true
