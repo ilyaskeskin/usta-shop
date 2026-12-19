@@ -1,8 +1,8 @@
 {
   "ads": {
-    "rewardedDailyCap": 0,
+    "rewardedDailyCap": 30,
     "interstitial": {
-      "enabled": false,
+      "enabled": true,
       "minLevel": 5,
       "everyNWins": 2,
       "minGapSec": 90,
