@@ -60,11 +60,11 @@ footer{border-top:1px solid #D3DDD7;margin-top:16px;padding:24px 0 40px;color:va
 
   <section id="tr" lang="tr">
     <h2>Türkçe</h2>
-    <p class="date">Yürürlük tarihi: 26 Aralık 2026 · Sürüm 1.5.0</p>
+    <p class="date">Yürürlük tarihi: 27 Aralık 2026 · Sürüm 1.6.0</p>
     <p>Usta Shop (Usta'nın Dükkanı), raflardaki oto parçalarını eşleştirdiğin ve sanayi şehirleri kurduğun bir bulmaca oyunudur. Bu sayfa, oyunun hangi bilgileri nasıl kullandığını açıklar.</p>
 
     <h3>Toplanan bilgiler</h3>
-    <p>Oyun senden e-posta, telefon numarası ya da şifre istemez ve hesap açman gerekmez. Konum (GPS), rehber, fotoğraf veya mikrofon bilgilerine erişmez. Usta Ligi'ni açarsan oyuncu adın, puanın ve kostümün çevrim içi sıralamada saklanır. Bu kaydı istediğin zaman Ayarlar'daki <b>"Lig kaydımı sil"</b> ile silebilirsin. Lig, reklam, ölçüm, bildirim ve satın alma için kullanılan Google ve Unity hizmetleri aşağıda açıklanmıştır.</p>
+    <p>Oyun senden e-posta, telefon numarası ya da şifre istemez ve hesap açman gerekmez. Konum (GPS), rehber, fotoğraf veya mikrofon bilgilerine erişmez. Usta Ligi'ni açarsan oyuncu adın ya da seçtiğin takma ad, puanın, profil bilgilerin ve kostümün çevrim içi sıralamada saklanır; arkadaş ya da aile ligine katılırsan üyeliğin de saklanır. Bu kaydı istediğin zaman Ayarlar'daki <b>"Lig kaydımı sil"</b> ile silebilirsin. Lig, reklam, ölçüm, bildirim ve satın alma için kullanılan Google ve Unity hizmetleri aşağıda açıklanmıştır.</p>
     <h3>Cihazında saklananlar</h3>
     <p>Oyun ilerlemen kendi telefonunda saklanır:</p>
     <ul>
@@ -73,6 +73,7 @@ footer{border-top:1px solid #D3DDD7;margin-top:16px;padding:24px 0 40px;color:va
       <li>kurduğun şehirler ve ustanın kostümleri</li>
       <li>günlük ödül serisi, görevler ve başarımlar</li>
       <li>ses, müzik ve titreşim ayarların</li>
+      <li>seçtiğin takma ad ve unvan, katıldığın liglerin kodları ve gizlediğin oyuncular</li>
     </ul>
     <p>Bunlardan yalnızca aşağıdaki "Usta Ligi" ve "Ölçüm" bölümlerinde sayılanlar cihazından dışarı gönderilir. Uygulamayı silersen ya da uygulama verilerini temizlersen telefonundaki kayıt silinir; Usta Ligi kaydın sunucuda kalır, onu önce Ayarlar'dan silmelisin.</p>
 
@@ -95,16 +96,22 @@ footer{border-top:1px solid #D3DDD7;margin-top:16px;padding:24px 0 40px;color:va
     <h3 id="lig">Usta Ligi (Google Firebase Firestore)</h3>
     <p>Usta Ligi isteğe bağlıdır; ligi hiç açmazsan sunucuda lig kaydın oluşmaz. Çevrim içi ligin bulunduğu sürümlerde, puanın varken Usta Ligi ekranını açtığında senin için bir lig kaydı oluşturulur ve sonraki bölümlerde güncellenir. Kayıt, Google Firebase'in Firestore veritabanında tutulur ve şunları içerir:</p>
     <ul>
-      <li><b>oyuncu adın:</b> Google Play Games'e giriş yaptıysan oradaki oyuncu adın, yapmadıysan "Usta 4821" gibi otomatik bir takma ad</li>
+      <li><b>oyuncu adın:</b> profilinde takma ad seçtiysen o ad; seçmediysen ve Google Play Games'e giriş yaptıysan oradaki oyuncu adın, yapmadıysan "Usta 4821" gibi otomatik bir takma ad</li>
       <li><b>puanın:</b> haftalık puanın, en iyi haftan, toplam yıldızın ve ulaştığın şehir</li>
+      <li><b>profil bilgilerin:</b> seçtiğin unvan, ulaştığın bölüm ve en yüksek kombon</li>
       <li><b>kostümün:</b> seçtiğin usta (Leo ya da Mia), kıyafeti, başlığı, aksesuarı ve meslek kostümü</li>
       <li>telefonunun bölge ayarına göre yalnızca "Türkiye" ya da "diğer" bilgisi, lig haftası ve son güncelleme zamanı</li>
       <li>kaydın sana ait olduğunu anlamak için Firebase'in verdiği rastgele, anonim bir kimlik</li>
     </ul>
     <p>Bu bilgiler sıralamayı ve oyuncu kartlarını göstermek için kullanılır ve <b>diğer oyunculara açıktır</b>. E-posta adresin, gerçek konumun ya da profil resmin bu kayda yazılmaz. Kayıt, sen silene ya da lig kapatılana kadar saklanır.</p>
 
+    <h3 id="ekip">Arkadaş ve aile ligleri</h3>
+    <p>Arkadaş ya da aile ligi kurmak veya kodla katılmak isteğe bağlıdır. Lig için Firestore'da şunlar saklanır: ligin adı, türü (arkadaş ya da aile), davet kodu, kurucusu ve üyelerinin anonim kimlikleri. Davet kodunu bilen kişi lige katılabilir; ligin adını, üyelerin oyuncu adlarını, puanlarını ve profil bilgilerini görebilir. Kodu yalnız tanıdıklarınla paylaş. Kodu paylaşırken telefonunun paylaşım penceresi açılır; oyun rehberine erişmez ve kime gönderdiğini görmez. Ligden istediğin zaman ayrılabilirsin; son üye ayrılınca lig silinir.</p>
+    <h3 id="bildir">Uygunsuz ad bildirme</h3>
+    <p>Bir oyuncunun adını bildirirsen senin ve o oyuncunun anonim kimliği, bildirilen ad ve bildirim zamanı kaydedilir. Bu kaydı yalnız biz görürüz ve uygunsuz adları incelemek için kullanırız. Lig kaydını silmek gönderdiğin bildirimleri silmez; silinmesini istersen Google Play sayfasındaki geliştirici e-posta adresine yaz. Takma adında ya da lig adında gerçek adını, telefonunu veya başka kişisel bilgilerini yazma.</p>
+
     <h3 id="lig-sil">Lig kaydını silme hakkın</h3>
-    <p>Oyunda <b>Ayarlar → Lig kaydımı sil</b> yolunu izle. Lig kaydın ve ona bağlı anonim kimlik sunucudan kalıcı olarak silinir; sen "Lige yeniden katıl" demedikçe yeni kayıt oluşturulmaz. Oyundaki ilerlemen değişmez.</p>
+    <p>Oyunda <b>Ayarlar → Lig kaydımı sil</b> yolunu izle. Arkadaş ve aile liglerinden çıkarılırsın; lig kaydın ve ona bağlı anonim kimlik sunucudan kalıcı olarak silinir; sen "Lige yeniden katıl" demedikçe yeni kayıt oluşturulmaz. Oyundaki ilerlemen değişmez.</p>
     <p>Uygulamayı kaldırmadan önce bu adımı uygula; kaldırınca kaydın sana ait olduğunu gösteren anahtar da telefondan silinir. Uygulamayı kaldırdıysan ya da silme çalışmazsa, Google Play'deki uygulama sayfasında yazan geliştirici e-posta adresine ligdeki adını ve puanını yaz; kaydını biz silelim.</p>
 
     <h3>Google Play Games sıralaması</h3>
@@ -127,11 +134,11 @@ footer{border-top:1px solid #D3DDD7;margin-top:16px;padding:24px 0 40px;color:va
 
   <section id="en" lang="en">
     <h2>English</h2>
-    <p class="date">Effective date: 26 December 2026 · Version 1.5.0</p>
+    <p class="date">Effective date: 27 December 2026 · Version 1.6.0</p>
     <p>Usta Shop: Garage Sort is a puzzle game where you match car parts on shelves and build industrial cities. This page explains what information the game uses and how.</p>
 
     <h3>Information collected</h3>
-    <p>The game does not ask for an email address, phone number or password, and no account is needed. It does not access your location (GPS), contacts, photos or microphone. If you open the Master League, your player name, score and outfit are stored in an online leaderboard. You can delete this entry at any time with <b>"Delete my league entry"</b> in Settings. The Google and Unity services used for the league, ads, analytics, notifications and purchases are described below.</p>
+    <p>The game does not ask for an email address, phone number or password, and no account is needed. It does not access your location (GPS), contacts, photos or microphone. If you open the Master League, your player name or chosen nickname, score, profile details and outfit are stored in an online leaderboard; if you join a friends or family league, your membership is stored too. You can delete this entry at any time with <b>"Delete my league entry"</b> in Settings. The Google and Unity services used for the league, ads, analytics, notifications and purchases are described below.</p>
     <h3>Stored on your device</h3>
     <p>Your game progress is stored on your own phone:</p>
     <ul>
@@ -140,6 +147,7 @@ footer{border-top:1px solid #D3DDD7;margin-top:16px;padding:24px 0 40px;color:va
       <li>the cities you build and your master's outfits</li>
       <li>daily reward streak, quests and achievements</li>
       <li>sound, music and vibration settings</li>
+      <li>your chosen nickname and title, the codes of leagues you joined and players you have hidden</li>
     </ul>
     <p>Only the items listed under "Master League" and "Analytics" below are sent off your device. Uninstalling the app or clearing its data deletes the save on your phone; your Master League entry stays on the server, so delete it in Settings first.</p>
 
@@ -162,16 +170,22 @@ footer{border-top:1px solid #D3DDD7;margin-top:16px;padding:24px 0 40px;color:va
     <h3 id="league">Master League (Google Firebase Firestore)</h3>
     <p>The Master League is optional; if you never open it, no league entry is created for you on the server. In versions with the online league, opening the Master League screen once you have a score creates a league entry for you, which is updated after later levels. The entry is kept in Google Firebase's Firestore database and contains:</p>
     <ul>
-      <li><b>your player name:</b> your Google Play Games gamer name if you are signed in, otherwise an automatic nickname such as "Usta 4821"</li>
+      <li><b>your player name:</b> the nickname you chose in your profile; if you have not chosen one, your Google Play Games gamer name if you are signed in, otherwise an automatic nickname such as "Usta 4821"</li>
       <li><b>your score:</b> weekly score, best week, total stars and the city you have reached</li>
+      <li><b>your profile details:</b> your chosen title, the level you have reached and your best combo</li>
       <li><b>your outfit:</b> the master you chose (Leo or Mia), their clothes, headwear, accessory and job outfit</li>
       <li>only "Turkey" or "other", based on your phone's region setting, plus the league week and the time of the last update</li>
       <li>a random, anonymous ID issued by Firebase so that we know the entry is yours</li>
     </ul>
     <p>This is used to show the leaderboard and player cards and is <b>visible to other players</b>. Your email address, actual location and profile picture are not written to this entry. The entry is kept until you delete it or the league is closed.</p>
 
+    <h3 id="crew">Friends and family leagues</h3>
+    <p>Creating a friends or family league, or joining one with a code, is optional. For each league, Firestore stores its name, its type (friends or family), its invite code, its founder and the anonymous IDs of its members. Anyone who knows the invite code can join the league and see its name and the members' player names, scores and profile details, so share the code only with people you know. Sharing opens your phone's own share window; the game does not access your contacts or see who you send the code to. You can leave a league at any time; when the last member leaves, the league is deleted.</p>
+    <h3 id="report">Reporting a name</h3>
+    <p>If you report a player's name, we store your anonymous ID, that player's anonymous ID, the reported name and the time of the report. Only we can see this record, and we use it to review inappropriate names. Deleting your league entry does not delete reports you have sent; to have them deleted, write to the developer email shown on the app's Google Play page. Please do not put your real name, phone number or other personal details in your nickname or league name.</p>
+
     <h3 id="delete-league">Your right to delete your league entry</h3>
-    <p>In the game, go to <b>Settings → Delete my league entry</b>. Your league entry and the anonymous ID linked to it are permanently deleted from the server, and no new entry is created unless you tap "Rejoin the league". Your game progress stays the same.</p>
+    <p>In the game, go to <b>Settings → Delete my league entry</b>. You are removed from your friends and family leagues, and your league entry and the anonymous ID linked to it are permanently deleted from the server, and no new entry is created unless you tap "Rejoin the league". Your game progress stays the same.</p>
     <p>Please do this before uninstalling the app, because uninstalling also removes the key that shows the entry is yours. If you have already uninstalled the app, or deletion does not work, write to the developer email shown on the app's Google Play page with your league name and score, and we will delete the entry for you.</p>
 
     <h3>Google Play Games leaderboards</h3>
